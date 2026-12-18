@@ -1,13 +1,13 @@
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+// Lombok: @NoArgsConstructor замість ручного порожнього конструктора.
+// Геттери тут власні: getProducts повертає копію, getTotalPrice — обчислюється.
+@NoArgsConstructor
 public class Cart {
-    private List<Product> products; // Список товарів у кошику
-
-    // Конструктор класу
-    public Cart() {
-        this.products = new ArrayList<>();
-    }
+    private final List<Product> products = new ArrayList<>(); // Список товарів у кошику
 
     // Метод для додавання товару до кошика
     public void addProduct(Product product) {

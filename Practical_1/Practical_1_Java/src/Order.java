@@ -1,8 +1,14 @@
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+// Lombok: @Getter генерує геттери для всіх полів,
+// @Setter — лише для статусу (інші поля незмінні).
+@Getter
 public class Order {
     private static int nextId = 1;          // Лічильник для генерації номерів замовлень
 
@@ -10,9 +16,10 @@ public class Order {
     private final List<Product> products;   // Список товарів у замовленні
     private final double totalPrice;        // Загальна вартість замовлення
     private final LocalDateTime createdAt;  // Дата й час створення
+    @Setter
     private String status;                  // Статус замовлення
 
-    // Конструктор
+    // Конструктор лишається власним: він заповнює поля з кошика
     public Order(Cart cart) {
         this.id = nextId++;
         this.products = new ArrayList<>(cart.getProducts()); // Копіювання товарів з кошика
@@ -21,30 +28,9 @@ public class Order {
         this.status = "Нове"; // Стандартний статус при створенні замовлення
     }
 
-    // Метод для зміни статусу замовлення
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    // Геттери
-    public int getId() {
-        return id;
-    }
-
+    // Власний геттер замість Lombok: повертаємо копію, щоб список не змінили ззовні
     public List<Product> getProducts() {
         return new ArrayList<>(products);
-    }
-
-    public double getTotalPrice() {
-        return totalPrice;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
     }
 
     // Метод для виведення інформації про замовлення
